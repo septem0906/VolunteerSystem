@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include<string.h>
 #include <time.h>
+#include <direct.h>
 #include"menu.h"
 #include"model.h"
 #include "tool.h"
@@ -56,8 +57,12 @@ int saveAccount(const Account* pAccount, const char* pPath)
     //二进制打开文件
     pFile = fopen(pPath, "ab");
     if (pFile == NULL) {
-        
-        return 0;
+        // 相对路径 data/account.ams 可能因 data 目录不存在而打开失败
+        _mkdir("data");
+        pFile = fopen(pPath, "ab");
+        if (pFile == NULL) {
+            return 0;
+        }
     }
     //写账户数据
     if (fwrite(pAccount, sizeof(Account), 1, pFile) != 1) {
