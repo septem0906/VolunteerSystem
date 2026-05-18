@@ -166,7 +166,8 @@ void releaseAccountList(){
     lpAccountNode cur = accountList;   
     lpAccountNode next = NULL;
     while (cur != NULL) {
-        next = cur->next;  // 释放cur结点前，用next保存它的后继结点free(cur);         // 释放cur结点
+        next = cur->next;  // 释放cur结点前，用next保存它的后继结点
+        free(cur);         // 释放cur结点
         cur = next;
     }accountList = NULL;
 }

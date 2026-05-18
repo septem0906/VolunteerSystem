@@ -67,7 +67,7 @@ void add() {
     printf("————————注册志愿者账号————————\n");
     while (1) 
     {
-    printf("请输入账号号（1~18位）：\n");
+    printf("请输入账号名（1~18位）：\n");
     scanf("%19s", aName);
    
     if (isExistAccount(aName) == TRUE)
@@ -232,6 +232,7 @@ void start() {
     default:
         break;
     }
+   
 	free(pInfo);
 }
 
@@ -525,7 +526,7 @@ void reset() {
             goto flag7;
         }
 
-        // 新旧密码不能一样
+        // 新旧名字不能一样
         if (strcmp(aOldname, aNewname) == 0)
         {
             printf("新昵称不能和旧昵称相同！\n");
