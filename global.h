@@ -1,8 +1,8 @@
 #pragma once
-#define ACCOUNTPATH "D:\\data\\account.ams"  
-#define POINTSPATH "D:\\data\\points.ams"          // 积分记录保存路径
-#define MONEYPATH "D:\\data\\money.ams"           // 积分变动记录保存路径
-#define TRACKINGPATH "D:\\data\\tracking.ams"    // 服务追踪记录保存路径
+#define ACCOUNTPATH "data/account.ams"
+#define POINTSPATH "data/points.ams"          // 积分记录保存路径
+#define MONEYPATH "data/money.ams"            // 积分变动记录保存路径
+#define TRACKINGPATH "data/tracking.ams"      // 服务追踪记录保存路径
 
 #ifndef GLOBAL_H
 #define GLOBAL_H

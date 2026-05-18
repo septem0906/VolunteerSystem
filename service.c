@@ -43,7 +43,7 @@ int startServiceInfo(const char* pName, const char* pPwd, Start* pInfo) {
     return start;
 }
 
-int endServiceInfo(const char* pName, const char* pPwd, Start* pInfo) { 
+int endServiceInfo(const char* pName, const char* pPwd, End* pInfo) { 
     int end = FALSE;
     end = endService(pName, pPwd, pInfo); 
     return end;  

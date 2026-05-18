@@ -44,7 +44,6 @@ void outputmenu() {
 	printf("9.服务记录历史查询\n");
     printf("10.清屏\n");
 	printf("11.查看志愿时长排行榜\n");
-    printf("12.查看积分记录\n");
     printf("12.管理者功能-显示全体状态\n");
     printf("0.退出系统\n");
     printf("~~~~~请选择编号~~~~~\n");
@@ -182,12 +181,12 @@ void query()
             timeToString(pAccount[i].tLast, aLastTime);
             printf("%s\t\t%d\t%0.1f\t%0.1f\t\t%0.1f\t\t%s\n", 
                 pAccount[i].aName, pAccount[i].nStatus, pAccount[i].fBalance, pAccount[i].fTotalPoints, pAccount[i].fTotalDuration, aLastTime);
-        }
-        if (pAccount[i].nStatus == 2) {
-			printf("!该账号已被注销！\n");
-        }
-        if (pAccount[i].nStatus == 3) {
-            printf("!该账号已失效！\n");
+            if (pAccount[i].nStatus == 2) {
+                printf("!该账号已被注销！\n");
+            }
+            if (pAccount[i].nStatus == 3) {
+                printf("!该账号已失效！\n");
+            }
         }
         free(pAccount);
         pAccount = NULL;

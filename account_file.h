@@ -2,7 +2,7 @@
 #ifndef ACCOUNTFILE_H
 #define ACCOUNTFILE_H
 #define _CRT_SECURE_NO_WARNINGS
-#define ACCOUNTPATH "D:\\data\\account.ams"
+#define ACCOUNTPATH "data/account.ams"
 
 
 

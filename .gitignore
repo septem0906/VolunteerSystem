@@ -1,0 +1,43 @@
+# Visual Studio user/cache files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.VC.opendb
+*.ipch
+
+# Build output directories
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+out/
+bin/
+obj/
+
+# C/C++ compiled artifacts
+*.obj
+*.o
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.exe
+*.dll
+*.lib
+*.exp
+
+# MSBuild / linker logs
+*.log
+*.tlog
+*.lastbuildstate
+*.recipe
+
+# Runtime/local data files
+data/
+*.ams
+

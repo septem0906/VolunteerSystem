@@ -1,5 +1,8 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 #include<string.h>
 #include <time.h>
 #include"menu.h"
@@ -19,7 +22,10 @@
 //实现集体循环
 int main()
 {
-    
+#if defined(_WIN32)
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+#endif
     int nSelection = -1;
     printf("\n");
 

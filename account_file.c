@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#define ACCOUNTPATH "D:\\data\\account.ams"
+#define ACCOUNTPATH "data/account.ams"
 #include <stdio.h>
 #include<string.h>
 #include <time.h>
