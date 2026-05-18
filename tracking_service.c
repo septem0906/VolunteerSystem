@@ -57,34 +57,19 @@ int endService(const char* pName, const char* pPwd, End* pInfo)
 	float fBalance = 0.0;
 	double dbDuration = 0.0;
 
+	if (pInfo == NULL) {
+		return FALSE;
+	}
+
 	pAccount = checkAccount(pName, pPwd, &nIndex);
 	if (pAccount == NULL) {
-		printf("endService: checkAccount failed\n");
 		return FALSE;
 	}
 	if (pAccount->nStatus != 1) {
-		printf("endService: account status not in service (status=%d)\n", pAccount->nStatus);
 		return UNUSE;
 	}
 	pTracking = queryTracking(pName, &nPosition);
 	if (pTracking == NULL) {
-		printf("endService: queryTracking failed\n");
-		return FALSE;
-	}
-	if (pAccount == NULL)
-	{
-		return FALSE;
-	}
-
-	if (pAccount->nStatus != 1)
-	{
-		return UNUSE;
-	}
-
-	pTracking = queryTracking(pName, &nPosition);
-
-	if (pTracking == NULL)
-	{
 		return FALSE;
 	}
 
@@ -134,22 +119,27 @@ Tracking* queryTracking(const char* pName, int* pIndex)
 	lpTrackingNode node = NULL;
 	int nIndex = 0;
 
+	if (pIndex == NULL) {
+		return NULL;
+	}
+
 	if (FALSE == loadTracking())
 	{
 		return NULL;
 	}
 
 	node = trackingList->next;
+	*pIndex = -1;
 	while (node != NULL)
 	{
 		if (strcmp(node->data.aAccountName, pName) == 0 && node->data.nStatus == 0)
 		{
+			*pIndex = nIndex;
 			return &node->data;
 		}
 
 		node = node->next;
 		nIndex++;
-		*pIndex = nIndex;
 	}
 
 	return NULL;
@@ -176,6 +166,10 @@ int loadTracking()
 
 	initTrackingList();
 	nCount = getTrackingCount(TRACKINGPATH);
+	if (nCount <= 0)
+	{
+		return TRUE;
+	}
 
 	pTracking = (Tracking*)malloc(sizeof(Tracking) * nCount);
 	if (pTracking != NULL)

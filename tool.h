@@ -4,6 +4,7 @@
 
 void timeToString(time_t, char* pBuf);
 time_t stringToTime(char* pTime);
+int ensureDataDir();
 
 #endif
 

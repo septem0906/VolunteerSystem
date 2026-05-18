@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include<string.h>
 #include <time.h>
+#include <direct.h>
 #include"menu.h"
 #include"model.h"
 #include "tool.h"
@@ -39,4 +40,28 @@ time_t stringToTime(char* pTime)
 	time1 = mktime(&tm1);
 
 	return time1;
+}
+
+/*
+[函数名] ensureDataDir
+[功能]  确保运行目录下 data 文件夹存在
+[返回值] TRUE/FALSE
+*/
+int ensureDataDir()
+{
+    if (_mkdir("data") == 0) {
+        return TRUE;
+    }
+
+    // _mkdir 失败时，可能是目录已存在；此时尝试访问验证
+    {
+        FILE* fp = fopen("data/.dir_check", "ab");
+        if (fp == NULL) {
+            return FALSE;
+        }
+        fclose(fp);
+        remove("data/.dir_check");
+    }
+
+    return TRUE;
 }

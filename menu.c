@@ -203,13 +203,12 @@ void start() {
 
     printf("-----------开始服务-----------\n");
     printf("请输入账号：");
-    scanf("%s", aName);
+    scanf("%19s", aName);
     printf("请输入密码：");
-    scanf("%s", aPwd);
+    scanf("%19s", aPwd);
 
     pInfo = (Start*)malloc(sizeof(Start));
     nResult = startServiceInfo(aName, aPwd, pInfo);
-    printf("服务开始信息：%d\n", nResult);
     switch (nResult)
     {
     case 0:
@@ -248,11 +247,10 @@ void end() {
 
 	printf("-----------结束服务-----------\n");
     printf("请输入账号：");
-    scanf("%s", aName);
+    scanf("%19s", aName);
     printf("请输入密码：");
-    scanf("%s", aPwd);
+    scanf("%19s", aPwd);
     nResult = endService(aName, aPwd, pInfo);
-    printf("服务结束信息：%d\n", nResult);
     switch (nResult)
     {
     case 0:

@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"tracking_file.h"
+#include "tool.h"
 
 /*
 saveTracking 保存服务追踪记录到文件
@@ -8,6 +9,10 @@ pPath: 服务追踪记录文件路径
 */
 int saveTracking(const Tracking* pTracking, const char* pPath) {
 	FILE* fp = NULL;
+	if (FALSE == ensureDataDir())
+	{
+		return FALSE;
+	}
 
 	if ((fp = fopen(pPath, "ab")) == NULL) { 
 		if ((fp = fopen(pPath, "wb")) == NULL) 

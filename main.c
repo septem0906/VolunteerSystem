@@ -26,6 +26,11 @@ int main()
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
 #endif
+    if (FALSE == ensureDataDir())
+    {
+        printf("初始化数据目录失败，请检查程序运行权限。\n");
+        return 1;
+    }
     int nSelection = -1;
     printf("\n");
 

@@ -15,6 +15,8 @@ void clearscreen();
 void outputmenu();
 void reset();
 void showAllAccountsStatus();   // 管理者功能：显示全体账户状态
+void queryByName(const char* pName);
+void historyByName(const char* pName);
 
 
 #include "model.h"
