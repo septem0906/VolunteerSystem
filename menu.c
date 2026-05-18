@@ -74,6 +74,11 @@ void add() {
         printf("账号名称已存在！换一个名字吧(ᐢᴖ ·̫ ᴖᐢ)\n\n");
         continue;
     }
+    if (strcmp(aName, "admin") == 0)
+    {
+        printf("admin 为系统保留账号名，请更换账号名。\n");
+        continue;
+    }
 
     if (getSize(aName) > 18) {
         printf("输入账号长度不符要求\n");
@@ -156,42 +161,47 @@ void add() {
 void query()
 {
     char aName[20] = { 0 };
-    Account* pAccount = NULL;
-    char aLastTime[TIMELENGTH] = { 0 };
-    
-    int nIndex = 0;
-    int i = 0;
 
     printf("-----------按账号查询志愿者-----------\n");
     printf("请输入要查询的志愿者账号：");
     scanf("%19s", aName);
 
-    pAccount = queryAccountInfo(aName, &nIndex);
+    queryByName(aName);
+}
 
-    if (pAccount == NULL)
+void queryByName(const char* pName)
+{
+    Account* pAccount = NULL;
+    char aLastTime[TIMELENGTH] = { 0 };
+    int nIndex = 0;
+
+    if (pName == NULL || pName[0] == '\0')
+    {
+        printf("账号不能为空！\n");
+        return;
+    }
+
+    pAccount = queryAccountInfo(pName, &nIndex);
+    if (pAccount == NULL || nIndex <= 0)
     {
         printf("未找到该志愿者！\n");
-    
+        return;
     }
-    else {
-        // 打印表头
-        printf("账号\t\t状态\t积分\t累计积分\t累计时长\t上次使用时间\n");
-        for (int i = 0; i < nIndex; i++) {
-            // 将 time_t 类型的时间转换为字符串
-            timeToString(pAccount[i].tLast, aLastTime);
-            printf("%s\t\t%d\t%0.1f\t%0.1f\t\t%0.1f\t\t%s\n", 
-                pAccount[i].aName, pAccount[i].nStatus, pAccount[i].fBalance, pAccount[i].fTotalPoints, pAccount[i].fTotalDuration, aLastTime);
-            if (pAccount[i].nStatus == 2) {
-                printf("!该账号已被注销！\n");
-            }
-            if (pAccount[i].nStatus == 3) {
-                printf("!该账号已失效！\n");
-            }
+
+    printf("账号\t\t状态\t积分\t累计积分\t累计时长\t上次使用时间\n");
+    for (int i = 0; i < nIndex; i++) {
+        timeToString(pAccount[i].tLast, aLastTime);
+        printf("%s\t\t%d\t%0.1f\t%0.1f\t\t%0.1f\t\t%s\n",
+            pAccount[i].aName, pAccount[i].nStatus, pAccount[i].fBalance, pAccount[i].fTotalPoints, pAccount[i].fTotalDuration, aLastTime);
+        if (pAccount[i].nStatus == 2) {
+            printf("!该账号已被注销！\n");
         }
-        free(pAccount);
-        pAccount = NULL;
+        if (pAccount[i].nStatus == 3) {
+            printf("!该账号已失效！\n");
+        }
     }
-    }
+    free(pAccount);
+}
 
 //开始服务
 void start() {
@@ -624,13 +634,21 @@ void history() {
         char temp[20];
         scanf("%19s", temp);
 
-        if (isExistAccount(temp)!=FALSE) {
-            showTrackingHistory(temp);
-        }
-        else {
-            printf("账号不存在");
-        }
+        historyByName(temp);
+    }
+}
 
+void historyByName(const char* pName)
+{
+    if (pName == NULL || pName[0] == '\0') {
+        printf("账号不能为空！\n");
+        return;
+    }
+    if (isExistAccount(pName) != FALSE) {
+        showTrackingHistory(pName);
+    }
+    else {
+        printf("账号不存在\n");
     }
 }
 
@@ -649,20 +667,11 @@ void showAllAccountsStatus()
 {
     FILE* fp = NULL;
     Account account;
-    char adminPwd[20];
     int nCount = 0;
     char aLastTime[TIMELENGTH] = { 0 };
     const char* statusDesc[] = { "正常", "服务中", "已注销", "失效" };
 
     printf("\n========== 管理者功能：显示全体账户状态 ==========\n");
-    printf("请输入管理者密码：");
-    scanf("%19s", adminPwd);
-
-    // 简单密码验证（可自行修改或扩展）
-    if (strcmp(adminPwd, "admin123") != 0) {
-        printf("密码错误，无权访问！\n");
-        return;
-    }
 
     fp = fopen(ACCOUNTPATH, "rb");
     if (fp == NULL) {

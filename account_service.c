@@ -58,7 +58,7 @@ Account* queryAccounts(const char* pName,int* pIndex)
     //遍历
     while (node != NULL) {
         // 判断遍历到的结点的账号号中，查找是否等于pName字符串
-        if (strcmp(node->data.aName, pName) == 0) {
+        if (strcmp(node->data.aName, pName) == 0 && node->data.nDel == 0) {
             // 如果有，则保存结点中的数据
             pAccount[*pIndex] = node->data;
             (*pIndex)++;
@@ -223,7 +223,7 @@ int isExistAccount(const char* pName)
     while (fread(&account, sizeof(Account), 1, fp) == 1)
     {
         //账号相同
-        if (strcmp(account.aName, pName) == 0)
+        if (strcmp(account.aName, pName) == 0 && account.nDel == 0)
         {
             fclose(fp);
             return TRUE;
